@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Красивый кусок диорамы</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#17110d;color:#fff;font:16px/1.4 "Golos Text",system-ui,sans-serif}
+#c,#old{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c{cursor:grab;touch-action:none}#c:active{cursor:grabbing}
+#old{object-fit:cover}
+[hidden]{display:none!important}
+.bar{position:absolute;display:flex;gap:4px;background:#17110de0;padding:5px;border-radius:12px;z-index:3}
+#views{left:16px;top:14px}#side{right:16px;top:14px}
+#act{left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 32px)}
+button{font:inherit;color:#fff;background:none;border:0;border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff22}
+button[aria-pressed=true]{background:#fff;color:#17110d}
+#hit{background:#e8792b;color:#1a0d04;font:800 22px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;padding:6px 22px}
+#hit:hover{background:#ff9546}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#fps{position:absolute;right:16px;bottom:18px;background:#17110de0;border-radius:8px;padding:6px 11px;font-size:14px;font-variant-numeric:tabular-nums;z-index:3}
+#tip{position:absolute;left:16px;bottom:18px;margin:0;font-size:14px;text-shadow:0 1px 3px #000;z-index:2;max-width:22em}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;font:800 28px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;background:#17110d;z-index:5}
+#load i{display:block;width:240px;height:6px;border-radius:3px;background:#ffffff22;overflow:hidden}#load b{display:block;height:100%;width:0;background:#e8792b}
+@media(max-width:900px){#tip{display:none}#side{top:72px;right:auto;left:16px}#fps{bottom:82px}button{padding:6px 11px}}
+@media(max-width:480px){#views button,#side button{padding:6px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="load"><span id="msg">Расставляю макет</span><i><b id="pr"></b></i></div>
+<canvas id="c" aria-label="Кусок поля боя: окоп, грязь, дрон"></canvas>
+<img id="old" src="old.jpg" alt="Прежняя диорама крупным планом" hidden>
+<div class="bar" id="views" role="group" aria-label="Камера"><button type="button" data-v="all">Общий план</button><button type="button" data-v="trench">Окоп</button><button type="button" data-v="drone">Дрон</button></div>
+<div class="bar" id="side" role="group" aria-label="Качество графики"><button type="button" data-q="2">Красиво</button><button type="button" data-q="1">Средне</button><button type="button" data-q="0">Быстро</button></div>
+<div class="bar" id="act"><button type="button" id="hit">Удар дрона</button><button type="button" id="cmp" aria-pressed="false">Показать, как было</button></div>
+<p id="tip">Тяни мышью, чтобы двигать. Колесо приближает, правая кнопка вращает.</p>
+<div id="fps">… кадров/с</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
